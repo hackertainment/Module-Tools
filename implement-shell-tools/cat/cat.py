@@ -46,8 +46,8 @@ for file in files:
                 if (is_number or (is_nonblank and line.rstrip("\n")!="")) and is_newline:
                     count = count+1
                     print("%6d  " % count, end="")
-                print(line, end="")
+                print(line, end="", flush=True)
                 is_newline = line.endswith("\n")
     except Exception as error:
         print(re.sub("\[.*?\]", TOOL_NAME+": "+file+":", str(error).split(":")[0]))
-        is_newline = False if count!=0 else True
+        is_newline = True
